@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Correcting Creative Pipeline</title>
+<meta name="description" content="Pipeline tự tìm lỗi trong video vừa tạo, tự viết yêu cầu sửa và kiểm lại bản sửa trước khi giao cho user.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#fff;--mat:#f2f6f6;--chu:#10282c;--phu:#4d6468;--vien:#d3dfe0;--xe:#0a6f7d;--decal:#f2b51d;--loi:#b3372a;--dat:#1d7a4c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,50px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.015em}h3{font-size:19px;font-weight:600}
+p{margin:0}.phu{color:var(--phu)}section{padding:72px 0 0}section>.w>h2+p{margin-top:12px}
+a{color:var(--xe)}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--decal);outline-offset:2px}
+.dau{padding:72px 0 0}.dau h1{font-size:clamp(34px,5.6vw,64px)}.dau .chinh-y{font-size:clamp(20px,2.3vw,27px);line-height:1.4;max-width:44ch;margin-top:20px;font-weight:500}.hai-y{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin:32px 0 28px}.hai-y b{display:block}.lien{white-space:nowrap}
+.mo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,560px);justify-content:space-between;gap:48px;align-items:start;margin-top:32px}.muc-con{margin-top:56px;font-size:23px}.muc-con+p{margin-top:10px}h4{font-size:18px;font-weight:600;margin:32px 0 0;line-height:1.3}h4+.bang{margin-top:14px}
+.so{display:grid;gap:24px;margin:0;padding:0}
+.so div{border-top:3px solid var(--xe);padding-top:10px}.so dt{font-size:14.5px;line-height:1.4;color:var(--phu)}.so dd{margin:0;font-size:36px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.so div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cap figure{margin:0}.cap figcaption{font-weight:600;font-size:15px;margin-bottom:6px}
+.cap video,.cho{width:100%;aspect-ratio:720/1078;border-radius:8px;background:#0c1b1e;display:block;object-fit:cover}
+.cho{background:var(--mat);border:1px dashed #9db3b6;display:grid;place-content:center;text-align:center;padding:16px;color:var(--phu);font-size:15px}
+.duong{position:relative;height:14px;background:#dbe6e7;border-radius:7px;margin:18px 0 10px}
+.duong i{position:absolute;top:0;height:100%;background:var(--loi);border-radius:7px;min-width:5px}.duong b{position:absolute;top:-5px;width:3px;height:24px;background:var(--chu);left:0}
+.nut{display:flex;flex-wrap:wrap;gap:8px}.nut button{border:1px solid var(--vien);background:#fff;border-radius:8px;padding:7px 12px;font-size:14.5px;min-height:40px}
+.nut button:hover{border-color:var(--xe)}.nut button[aria-pressed=true]{background:var(--xe);border-color:var(--xe);color:#fff}
+.bang{overflow-x:auto;margin-top:24px}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--vien)}
+th{font-size:14.5px;font-weight:600;color:var(--phu)}td:first-child{font-weight:500}.user{background:#fff7e0}
+tr.hoi td{background:#fff6da}tr.hoi td:first-child{padding-left:14px;border-left:4px solid var(--decal)}
+.loi{display:grid;gap:28px;margin-top:28px}.mot{display:grid;grid-template-columns:minmax(0,250px) minmax(0,250px) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:28px;border-bottom:1px solid var(--vien)}
+.mot figure{margin:0}.mot img,.mot .cho{width:100%;height:190px;object-fit:cover;border-radius:8px;aspect-ratio:auto;display:block}.mot figure:has(img[src*=frame_la]) img{object-position:50% 62%}
+.mot figcaption{font-size:14px;color:var(--phu);margin-top:6px}.mot dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px}.mot dt{color:var(--phu)}.mot dd{margin:0}
+.kq{font-weight:600}.kq.dat{color:var(--dat)}.kq.hong{color:var(--loi)}.kq.doi{color:var(--phu);font-weight:500}
+.luong{display:block;width:100%;height:auto;margin-top:28px;font-family:inherit}.luong .o rect{fill:#fff;stroke:#9db3b6}.luong text{fill:var(--chu);font-size:14.5px}.luong .lan{font-weight:600;font-size:15.5px}.luong .ten text{font-weight:600;font-size:17px;text-anchor:middle}.luong .ta text{text-anchor:middle;fill:var(--phu)}.luong .day path{fill:none;stroke:var(--xe);stroke-width:2;marker-end:url(#mt)}.luong .nhan text{font-weight:500}.luong .gio text{text-anchor:middle;font-weight:600;fill:var(--xe)}.doc em{font-style:normal;font-weight:600;color:var(--xe)}
+.ma-tran{min-width:900px}.ma-tran th,.ma-tran td{padding:12px;border:1px solid var(--vien);font-size:15.5px;line-height:1.45}.ma-tran thead th{background:var(--mat);color:var(--chu)}.ma-tran td:first-child{font-weight:400}.ma-tran tbody th{color:var(--chu);font-size:15.5px}.ma-tran small{display:block;color:var(--xe);font-size:13.5px}.ma-tran td:is(.tot,.vua,.yeu){font-variant-numeric:tabular-nums}.tot{background:#d9efe2}.vua{background:#fdf0c8}.yeu{background:#f8dcd7}.chon-dung th{box-shadow:inset 4px 0 0 var(--xe)}
+.phu-kin{min-width:980px;table-layout:fixed}.phu-kin th,.phu-kin td{border:1px solid var(--vien);padding:10px;vertical-align:top}.phu-kin thead th{background:var(--mat);color:var(--chu)}.phu-kin tbody th{color:var(--chu);font-size:16px;padding:12px}.phu-kin th small,.phu-kin th em{display:block;font-weight:400;font-style:normal;font-size:14px;line-height:1.4;color:var(--phu);margin-top:4px}.phu-kin th em{color:var(--xe);font-weight:600}
+.tc{border-radius:6px;padding:8px 10px;font-size:14.5px;line-height:1.4;font-weight:500}.tc+.tc{margin-top:8px}.tc small{display:block;font-size:13.5px;font-weight:400}.tc{background:#e6f0f1}.tc b{color:var(--xe)}.co-so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:28px 0 0}.co-so div+div{border-left:1px solid #9db3b6;padding-left:32px}.co-so dt{font-weight:600}.co-so dd{margin:6px 0 0;font-size:16px}
+@media(max-width:700px){.phu-kin{min-width:0}.phu-kin thead{display:none}.phu-kin,.phu-kin tbody,.phu-kin tr,.phu-kin th,.phu-kin td{display:block;width:auto}.phu-kin tbody th{border:0;padding:20px 0 4px;font-size:18px}.phu-kin td{border:0;padding:8px 0}.phu-kin td::before{content:attr(data-cot);display:block;font-size:14px;font-weight:600;color:var(--phu);margin-bottom:6px}.phu-kin td.trong{display:none}}
+.chu-giai{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14.5px;align-items:center}.chu-giai span:not(.phu){padding:2px 10px;border-radius:4px}.hai-kieu{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}#repair .ma-tran{min-width:560px}
+.doc{display:none;list-style:none;margin:24px 0 0;padding:0}.doc li{background:var(--mat);border-radius:8px;padding:12px 16px}.doc li.user{background:#fff6da}.doc li+li{margin-top:26px;position:relative}.doc li+li::before{content:"↓";position:absolute;top:-26px;left:18px;color:var(--xe);font-weight:700}.doc b,.doc span{display:block}
+.mo-ta{display:block;font-weight:400;color:var(--phu);font-size:15px;margin-top:4px}.chang{display:flex;flex-wrap:wrap;gap:10px 0;list-style:none;margin:0;padding:0}.chang li{display:flex;white-space:nowrap;font-size:15.5px;line-height:1.4}.chang li+li::before{content:"→";color:var(--phu);padding:7px 6px}.chang span{border:1px solid #9db3b6;background:#fff;border-right:0;border-radius:6px 0 0 6px;padding:7px 9px}.chang b{background:var(--xe);color:#fff;border-radius:0 6px 6px 0;padding:8px 9px;font-weight:600}.thanh{display:grid;gap:14px;margin-top:22px}.hang{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center}.hang small{display:block;color:var(--phu);font-size:14.5px}
+.cot{display:flex;align-items:center;gap:12px}.cot i{height:26px;background:var(--xe);border-radius:4px;flex:none}.cot span{white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.y{margin:20px 0 0;padding-left:20px}ul.y li{margin:10px 0}
+details{border-top:1px solid var(--vien);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--vien)}summary{font-weight:600;cursor:pointer}
+pre{white-space:pre-wrap;font:400 15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;background:var(--mat);border-radius:8px;padding:18px 20px;margin:14px 0 0}
+footer{padding:48px 0 64px;color:var(--phu);font-size:15px}
+.hong{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:36px;align-items:center;margin-top:28px}.hong figure{margin:0}.hong img{width:100%;border-radius:8px;display:block}.hong figcaption{font-size:14px;color:var(--phu);margin-top:6px}.hong p+p{margin-top:14px}
+.di{display:inline-block;margin-top:20px;background:var(--xe);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px}.di:hover{background:#085a66}.nut .di{margin:0}.di.nhe{background:#fff;color:var(--xe);box-shadow:inset 0 0 0 1px var(--xe)}.di.nhe:hover{background:var(--mat)}
+.thu-o{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 16px}.thu-o label{font-weight:600;border:1px solid var(--vien);border-radius:8px;padding:14px 16px}.thu-o input{display:block;margin-top:8px;font:inherit;font-weight:400;font-size:15px;max-width:100%}
+.dang-doc{display:block;width:180px;border-radius:8px;margin-top:20px}.muc{display:flex;gap:8px;font-weight:600;cursor:pointer}.muc input{width:18px;height:18px;flex:none;margin:4px 0 0}@media(max-width:700px){.ba-muc thead{display:none}.ba-muc,.ba-muc tbody,.ba-muc tr,.ba-muc td{display:block;width:auto;min-width:0}.ba-muc td{border:0;padding:3px 0}.ba-muc tr{border-top:1px solid var(--vien);padding:14px 0}}.thu-o textarea,.thu-o input[type=password]{width:100%;font:inherit;font-weight:400;border:1px solid var(--vien);border-radius:6px;padding:8px 10px;margin-top:8px;color:inherit;background:#fff}.ai{margin:16px 0 0;padding:0;list-style:none}.ai li{padding:10px 0;border-top:1px solid var(--vien)}.ai b{color:var(--loi)}.ai .ngo b{color:#8a6100}.ai button{border:0;background:none;color:var(--xe);text-decoration:underline;padding:0 4px}
+.nut button.chinh{background:var(--xe);border-color:var(--xe);color:#fff;font-weight:600}.nut button:disabled{opacity:.5;cursor:default}#thu-tt{margin-top:14px}.thu-mot{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;margin-top:24px}.thu-mot video{width:100%;border-radius:8px;background:#0c1b1e}.thu-so{margin-top:8px;font-weight:600}
+.shot i{border-radius:0;background:#b9cfd2}.shot i.s1{background:#dbe6e7}.shot i.doi{background:var(--decal);opacity:.75}.shot i.xau{background:var(--loi);top:-4px;height:22px}.nut button.xau{border-color:var(--loi)}.nut button.doi{border-color:#c78f06}
+@media(max-width:860px){.chang{flex-direction:column;align-items:flex-start}.chang li+li::before{content:"↓"}.thu-o{grid-template-columns:minmax(0,1fr)}.thu-mot{grid-template-columns:110px minmax(0,1fr);gap:16px}.hong{grid-template-columns:1fr;gap:20px}body{font-size:16px}.mo{grid-template-columns:1fr;gap:32px}.hai-y,.hai-kieu,.co-so{grid-template-columns:minmax(0,1fr)}.co-so{gap:18px}.co-so div+div{border-left:0;padding-left:0;border-top:1px solid #9db3b6;padding-top:18px}.dau{padding-top:44px}.so{grid-template-columns:repeat(3,1fr);gap:14px}.luong{display:none}.doc{display:block}section{padding-top:56px}.mot{grid-template-columns:1fr 1fr}.mot>div{grid-column:1/-1}.hang{grid-template-columns:1fr;gap:6px}.w{padding:0 18px}}
+@media(max-width:480px){.so dd{font-size:30px}.so{gap:12px}.mot img,.mot .cho{height:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mot.dai img{aspect-ratio:auto;height:auto;object-fit:contain}.mot.dai figure{grid-column:1/3}.mot.dai>div{grid-column:3;grid-row:1/3}@media(max-width:760px){.mot.dai figure,.mot.dai>div{grid-column:1/-1;grid-row:auto}}
+@media(max-width:860px){.cach-gen{min-width:0}.cach-gen thead{display:none}.cach-gen,.cach-gen tbody,.cach-gen tr,.cach-gen th,.cach-gen td{display:block;width:auto}.cach-gen tr{border:1px solid var(--vien);border-top:0;padding:12px}.cach-gen tr:first-child{border-top:1px solid var(--vien)}.cach-gen tbody th,.cach-gen td{border:0;padding:4px 0}}
+.muc-luc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--vien)}.muc-luc .w{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}.muc-luc a{padding:13px 0 11px;color:var(--phu);text-decoration:none;white-space:nowrap;font-size:15.5px;border-bottom:2px solid transparent}.muc-luc a:hover,.muc-luc a[aria-current]{color:var(--xe);border-bottom-color:var(--xe)}section[id]{scroll-margin-top:10px}.ten-bai{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 18px;font-size:17px}.ten-bai b{font-weight:600}.ten-bai span{color:var(--phu)}.ten-bai span::before{content:"";display:inline-block;width:1px;height:14px;background:#9db3b6;margin-right:14px;vertical-align:-1px}
+@media(max-width:480px){.ten-bai span::before{display:none}}
+</style>
+</head>
+<body>
+<nav class="muc-luc" aria-label="Mục lục"><div class="w"><a href="#cach-gen">Cách kiểm</a><a href="#demo">Demo</a><a href="#cach-hoat-dong">Cách hoạt động</a><a href="#detect">Detect</a><a href="#repair">Repair</a><a href="#verify">Verify</a><a href="#thu">Thử với video của bạn</a></div></nav>
+<main>
+<header class="dau"><div class="w">
+  <p class="ten-bai"><b>Vương Trường Giang</b><span>Challenge 4, option A</span></p>
+  <h1>Self-Correcting Creative Pipeline</h1>
+  <p class="chinh-y">Tự tìm và tự sửa lỗi cho mọi cách Vita Dream gen video: <span class="lien">keyframe-first</span>, <span class="lien">shot-by-shot</span> hay <span class="lien">whole-video</span>.</p>
+  <div class="hai-y">
+    <p><b>User chỉ thấy bản Dream trả ra.</b> Quá trình kiểm và sửa diễn ra bên trong, team nội bộ xem lại được trong log.</p>
+    <p><b>Mỗi file được tự sửa tối đa hai lần.</b> Nếu vẫn chưa đạt, user nhận bản tốt nhất kèm ghi chú chỗ cần xem lại.</p>
+  </div>
+  <div class="nut"><a class="di" href="#demo">Xem demo</a><a class="di nhe" href="#thu">Thử với video của bạn</a></div>
+</div></header>
+
+<section id="cach-gen"><div class="w">
+  <h2>Dream gen video theo cách nào thì kiểm theo cách đó</h2>
+  <p>Dream không cố định một cách gen, nên pipeline kiểm ngay mỗi file vừa được tạo ra. Lỗi được bắt càng sớm thì phần phải làm lại càng nhỏ, và video cuối luôn được kiểm một lần nữa trước khi giao cho user.</p>
+  <div class="bang"><table class="ma-tran cach-gen">
+    <thead><tr><th style="width:20%">Cách gen</th><th style="width:54%">Kiểm ở đâu</th><th>Khi có lỗi</th></tr></thead>
+    <tbody><tr><th scope="row">Keyframe-first<span class="mo-ta">Tạo ảnh trước, sau đó gen shot từ ảnh.</span></th><td><ol class="chang"><li><span>Keyframe</span><b>Kiểm</b></li><li><span>Từng shot</span><b>Kiểm</b></li><li><span>Video cuối</span><b>Kiểm</b></li></ol></td><td>Sửa keyframe trước khi gen shot, nên lỗi không lan sang các shot dùng ảnh đó.</td></tr>
+    <tr><th scope="row">Shot-by-shot<span class="mo-ta">Gen từng shot rồi ghép lại.</span></th><td><ol class="chang"><li><span>Từng shot</span><b>Kiểm</b></li><li><span>Video cuối</span><b>Kiểm</b></li></ol></td><td>Chỉ gen lại shot bị lỗi, các shot đã đạt được giữ nguyên.</td></tr>
+    <tr><th scope="row">Whole-video<span class="mo-ta">Gen cả video trong một lần.</span></th><td><ol class="chang"><li><span>Video cuối</span><b>Kiểm</b></li></ol></td><td>Sửa đúng đoạn bị lỗi trên video, phần còn lại lấy từ bản cũ.</td></tr></tbody></table></div>
+  <h3 class="muc-con">Vì sao nên kiểm sớm: tìm lỗi mất khoảng một phút, sửa trên video đã ghép mất tới 53 phút</h3>
+  <div class="thanh" id="thanh"></div>
+  <p class="phu" style="margin-top:18px">Đo trên video Green SM dài 19 giây, ở bước kiểm video cuối. Lượt sửa 4 lỗi gồm cả thời gian chờ user và sandbox mất kết nối. Bước kiểm keyframe và từng shot mới chạy qua mô phỏng.</p>
+</div></section>
+
+<section id="demo"><div class="w">
+  <h2>Demo trên một video Green SM</h2>
+  <p>Đây là video đang công khai trên Dream. Hệ thống chỉ được cho biết decal đúng là "1555", biển số là "GREEN SM" và xe màu xanh ngọc, không được cho biết video có lỗi gì.</p>
+  <div class="mo">
+  <dl class="so">
+      <div><dt>vấn đề hệ thống tự tìm ra</dt><dd>4</dd></div>
+      <div><dt>câu hỏi cần user trả lời</dt><dd>1</dd></div>
+      <div><dt>lỗi đã sửa xong và được nhận</dt><dd id="so-dat">…</dd></div>
+  </dl>
+  <div>
+    <div class="cap">
+      <figure><figcaption>Bản Dream tạo ra</figcaption><video id="v1" src="assets/truoc.mp4#t=16.7" muted playsinline preload="metadata" controls></video></figure>
+      <figure><figcaption id="ten-sau">Bản giao cho user</figcaption><div id="o-sau" class="cho">Đang chờ kiểm lại</div></figure>
+    </div>
+    <div class="duong" id="duong" aria-hidden="true"><b id="kim"></b></div>
+    <div class="nut" id="nut" role="group" aria-label="Tua tới giây có lỗi"></div>
+  </div>
+  </div>
+</div></section>
+
+<section id="cach-hoat-dong"><div class="w">
+  <h2>Cách hoạt động</h2>
+  <svg class="luong" viewBox="0 0 1080 440" role="img" aria-label="Dream tạo file, Detect tìm lỗi, Triage phân loại, Repair sửa, Verify kiểm lại. User chỉ thấy câu hỏi khi cần, video hoàn chỉnh, hoặc bản tốt nhất kèm ghi chú sau hai lần sửa chưa đạt.">
+    <defs><marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0a6f7d"/></marker></defs>
+    <rect width="1080" height="262" rx="10" fill="#f2f6f6"/><rect y="278" width="1080" height="162" rx="10" fill="#fff6da"/>
+    <text x="24" y="312" class="lan">User thấy</text>
+    <g class="o"><rect x="24" y="88" width="168" height="112" rx="8"/><rect x="228" y="88" width="168" height="112" rx="8"/><rect x="432" y="88" width="168" height="112" rx="8"/><rect x="636" y="88" width="168" height="112" rx="8"/><rect x="840" y="88" width="216" height="112" rx="8"/>
+    <rect x="432" y="336" width="168" height="80" rx="8"/><rect x="722" y="336" width="172" height="80" rx="8"/><rect x="910" y="336" width="150" height="80" rx="8"/></g>
+    <g class="ten"><text x="108" y="118">Dream tạo file</text><text x="312" y="118">Detect</text><text x="516" y="118">Triage</text><text x="720" y="118">Repair</text><text x="948" y="118">Verify</text><text x="516" y="370">Một câu hỏi</text><text x="808" y="370">Video hoàn chỉnh</text><text x="985" y="370">Bản tốt nhất</text></g>
+    <g class="ta"><text x="108" y="140">Keyframe, từng shot</text><text x="108" y="159">hoặc cả video</text><text x="312" y="140">Code đo kỹ thuật,</text><text x="312" y="159">AI judge đọc nội dung</text><text x="516" y="140">Lỗi rõ thì tự sửa,</text><text x="516" y="159">mơ hồ thì hỏi</text><text x="720" y="140">Dream sửa theo lỗi và</text><text x="720" y="159">expected output</text><text x="948" y="140">Kiểm riêng từng đoạn,</text><text x="948" y="159">có lỗi mới thì loại đoạn đó</text><text x="516" y="393">khi cần biết ý muốn</text><text x="808" y="393">không cần làm gì</text><text x="985" y="393">kèm ghi chú</text></g>
+    <g class="gio"><text x="312" y="185">67 giây</text><text x="720" y="185">53 phút</text><text x="948" y="185">3,4 phút</text></g>
+    <g class="day"><path d="M192 144H226"/><path d="M396 144H430"/><path d="M600 144H634"/><path d="M804 144H838"/><path d="M948 88V62H720V86"/><path d="M516 200V334"/><path d="M600 376H690V202"/><path d="M866 200V334"/><path d="M990 200V334"/></g>
+    <g class="nhan"><text x="834" y="52" text-anchor="middle">Chưa đạt thì sửa lại, tối đa 2 lần</text><text x="312" y="222" text-anchor="middle">Không có lỗi thì giao luôn</text><text x="506" y="238" text-anchor="end">Mơ hồ</text><text x="680" y="238" text-anchor="end">User trả lời</text><text x="856" y="238" text-anchor="end">Đạt</text><text x="1000" y="238">Hết 2 lần</text></g>
+  </svg>
+  <ol class="doc">
+    <li><b>Dream tạo file</b><span>Keyframe, từng shot hoặc cả video.</span></li>
+    <li><b>Detect</b><span>Code đo lỗi kỹ thuật, AI judge đọc nội dung. Không có lỗi thì giao luôn. <em>67 giây</em></span></li>
+    <li><b>Triage</b><span>Lỗi rõ thì tự sửa. Chỗ mơ hồ thì hỏi.</span></li>
+    <li class="user"><b>User thấy: một câu hỏi</b><span>Chỉ khi cần biết ý muốn.</span></li>
+    <li><b>Repair</b><span>Dream sửa theo lỗi và expected output. <em>53 phút</em></span></li>
+    <li><b>Verify</b><span>Kiểm riêng từng đoạn. Chưa đạt thì quay lại Repair, tối đa 2 lần. <em>3,4 phút</em></span></li>
+    <li class="user"><b>User thấy: video hoàn chỉnh</b><span>Hoặc bản tốt nhất kèm ghi chú sau 2 lần chưa đạt.</span></li>
+  </ol>
+  <p class="phu" id="tg-luong" style="margin-top:16px;max-width:none">Thời gian đo thật trong một lần chạy demo: video dài 19 giây, 4 lỗi, một lần sửa. Đây chưa phải số trung bình. Pipeline chưa nối trực tiếp vào Dream, nên checklist và thao tác gửi feedback trong demo còn làm tay.</p>
+</div></section>
+
+<section id="detect"><div class="w">
+  <h2>Detect: khung 29 tiêu chí</h2>
+  <p>Mỗi lỗi đều nằm ở một phần của video và sai so với một chuẩn. Do đó, 29 tiêu chí được xếp vào ma trận có cột là phần của video, hàng là chuẩn để so, và mọi tổ hợp đều được rà qua.</p>
+  <div class="bang"><table class="phu-kin">
+    <thead><tr><th style="width:17%">Sai so với chuẩn nào</th><th>Visual</th><th>On-screen text</th><th>Motion</th><th>Audio</th></tr></thead>
+    <tbody><tr><th scope="row">Brief adherence<small>So với brief</small><em>6 tiêu chí</em></th><td data-cot="Visual"><div class="tc"><b>BR1</b> Content match<small>Đủ chủ thể, bối cảnh, chi tiết</small></div><div class="tc"><b>BR2</b> Style match<small>Đúng phong cách hình ảnh</small></div></td><td data-cot="On-screen text"><div class="tc"><b>BR3</b> Copy accuracy<small>Chữ đúng từng ký tự và dấu</small></div></td><td data-cot="Motion"><div class="tc"><b>BR4</b> Action &amp; camera movement<small>Đúng hành động, chuyển động máy</small></div><div class="tc"><b>BR5</b> Duration<small>Đúng thời lượng</small></div></td><td data-cot="Audio"><div class="tc"><b>BR6</b> Voice-over script<small>Lời đọc đúng lời thoại</small></div></td></tr>
+    <tr><th scope="row">Brand consistency<small>So với brand guidelines, brand assets</small><em>8 tiêu chí</em></th><td data-cot="Visual"><div class="tc"><b>BC1</b> Logo usage<small>Đúng file logo và cách dùng</small></div><div class="tc"><b>BC2</b> Product fidelity<small>Sản phẩm đúng hình dáng, màu</small></div><div class="tc"><b>BC3</b> Brand colors<small>Đúng mã màu</small></div></td><td data-cot="On-screen text"><div class="tc"><b>BC4</b> Typography<small>Đúng font</small></div><div class="tc"><b>BC5</b> Claim accuracy<small>Giá, số liệu, công dụng có căn cứ</small></div></td><td data-cot="Motion"><div class="tc"><b>BC6</b> Brand asset stability<small>Logo, sản phẩm không đổi hình</small></div></td><td data-cot="Audio"><div class="tc"><b>BC5</b> Claim accuracy<small>Giá, số liệu, công dụng có căn cứ</small></div><div class="tc"><b>BC7</b> Brand pronunciation<small>Đọc đúng tên brand</small></div><div class="tc"><b>BC8</b> Tone of voice<small>Giọng, lời, nhạc hợp brand</small></div></td></tr>
+    <tr><th scope="row">Output quality<small>So với chuẩn kỹ thuật và thực tế</small><em>10 tiêu chí</em></th><td data-cot="Visual"><div class="tc"><b>Q1</b> Human anatomy<small>Mặt, tay, cơ thể không biến dạng</small></div><div class="tc"><b>Q2</b> Imaging quality<small>Hình rõ, không nhiễu, cháy sáng</small></div><div class="tc"><b>Q3</b> Aesthetic quality<small>Bố cục, ánh sáng dễ nhìn</small></div></td><td data-cot="On-screen text"><div class="tc"><b>Q4</b> Legibility<small>Chữ đủ lớn, đủ tương phản, đủ lâu</small></div></td><td data-cot="Motion"><div class="tc"><b>Q5</b> Temporal consistency<small>Người, vật nhất quán suốt video</small></div><div class="tc"><b>Q6</b> Motion quality<small>Chuyển động mượt, hợp vật lý</small></div><div class="tc"><b>Q7</b> Dynamic degree<small>Đủ chuyển động, không đứng hình</small></div><div class="tc"><b>Q8</b> Scene transitions<small>Các shot nối nhau mạch lạc</small></div></td><td data-cot="Audio"><div class="tc"><b>Q9</b> Audio clarity<small>Tiếng rõ, không mất tiếng</small></div><div class="tc"><b>Q10</b> Audio-visual sync<small>Tiếng khớp hình và chữ</small></div></td></tr>
+    <tr><th scope="row">Compliance<small>So với quy định nền tảng, bản quyền, an toàn</small><em>5 tiêu chí</em></th><td data-cot="Visual"><div class="tc"><b>CP1</b> Content safety<small>Không gây hại, phản cảm</small></div><div class="tc"><b>CP2</b> Usage rights<small>Có quyền dùng người, nhạc, logo</small></div><div class="tc"><b>CP3</b> Format specs<small>Đúng tỉ lệ, độ phân giải</small></div></td><td data-cot="On-screen text"><div class="tc"><b>CP4</b> Safe zone<small>Không bị giao diện che</small></div></td><td data-cot="Motion"><div class="tc"><b>CP5</b> Flashing<small>Không quá 3 lần nháy mỗi giây</small></div></td><td data-cot="Audio"><div class="tc"><b>CP2</b> Usage rights<small>Có quyền dùng người, nhạc, logo</small></div></td></tr></tbody></table></div>
+  <p class="phu" style="margin-top:12px;max-width:none">BC5 và CP2 xuất hiện ở hai cột vì lỗi có thể nằm ở cả hình và tiếng.</p>
+  <dl class="co-so">
+    <div><dt>Vì sao chia như vậy</dt><dd>File video chỉ có hình và tiếng chạy theo thời gian. Chữ được tách riêng vì phải so từng ký tự. Còn một video chỉ có thể sai so với brief, brand, chuẩn kỹ thuật và thực tế, hoặc quy định bên ngoài.</dd></div>
+    <div><dt>Đối chiếu với nghiên cứu</dt><dd>124 tiêu chí từ 11 nguồn như VBench, VideoScore, VisionReward và AdSpark được đối chiếu với ma trận: 86 có chỗ tương ứng, 38 bị loại có lý do, ví dụ vì đo hiệu quả marketing.</dd></div>
+    <div><dt>Điều kiện giữ một tiêu chí</dt><dd>Ảnh hưởng tới quyết định đăng, quan sát được trong video, không trùng tiêu chí khác, và chỉ ra được khâu cần sửa.</dd></div>
+  </dl>
+  <p style="margin-top:24px;max-width:none">Demo Green SM chấm được 14/29 tiêu chí. Các tiêu chí còn lại cần brand assets, brief chi tiết, phần nghe tiếng hoặc người xem, nên được ghi là chưa kiểm và không tính là đạt.</p>
+  <h3 class="muc-con">Pipeline tùy biến được cả model và cách đưa input</h3>
+  <p style="max-width:none">Đo bằng code luôn chạy trước vì miễn phí và bắt được frame lạ, đoạn đen, lệch màu. Phần còn lại do AI judge đảm nhận, trong đó cả model và input đều ảnh hưởng tới kết quả. Các số dưới đây đo trên cùng 24 scene, gồm 12 scene có lỗi và 12 scene sạch.</p>
+  <h4>Chọn model, giữ nguyên input</h4>
+  <div class="bang"><table class="ma-tran">
+    <thead><tr><th>Model</th><th>Nhận được</th><th>Bắt được scene lỗi</th><th>Nêu đúng lỗi</th><th>Báo sai scene sạch</th><th>Chi phí mỗi video</th><th>Thời gian</th><th>Điểm mạnh</th><th>Điểm yếu</th></tr></thead>
+    <tbody><tr><th scope="row">Qwen3.8 Omni-Flash</th><td>Hình và tiếng</td><td class="yeu">5/12</td><td class="yeu">1/12</td><td class="tot">0/12</td><td class="tot">0,007 USD</td><td class="vua">119 giây</td><td>Rẻ nhất, không báo sai.</td><td>Hiếm khi nêu đúng lỗi.</td></tr>
+    <tr class=chon-dung><th scope="row">Gemini Helium<small>Pipeline dùng</small></th><td>Hình và tiếng</td><td class="vua">6/12</td><td class="vua">3/12</td><td class="tot">1/12</td><td class="tot">0,034 USD</td><td class="tot">65 giây</td><td>Nhanh nhất, ít báo sai.</td><td>Vẫn sót một nửa số scene lỗi.</td></tr>
+    <tr><th scope="row">Qwen4-Max</th><td>Chỉ hình</td><td class="vua">7/12</td><td class="vua">4/12</td><td class="yeu">3/12</td><td class="vua">0,066 USD</td><td class="vua">107 giây</td><td>Bắt nhiều hơn Helium một scene.</td><td>Báo sai nhiều, không nghe được tiếng.</td></tr>
+    <tr><th scope="row">Helium + Qwen4-Max</th><td>Hình và tiếng</td><td class="tot">8/12</td><td class="vua">4/12</td><td class="yeu">3/12</td><td class="vua">0,10 USD</td><td class="vua">107 giây</td><td>Bắt nhiều nhất trong nhóm giá thấp.</td><td>Đắt gấp ba Helium, báo sai nhiều.</td></tr>
+    <tr><th scope="row">Opus 5.6<small>Baseline</small></th><td>Chỉ hình</td><td class="tot">10/12</td><td class="tot">9/12</td><td class="yeu">3/12</td><td class="yeu">0,58–1,40 USD</td><td class="yeu">89–232 giây</td><td>Bắt và nêu đúng lỗi tốt nhất.</td><td>Đắt gấp ít nhất 17 lần Helium.</td></tr></tbody></table></div>
+  <p class="phu" style="margin-top:12px;max-width:none">Input là video kèm frame nhỏ. Chi phí và thời gian là median trên 5 video dài 14–59 giây, riêng Opus ghi theo khoảng.</p>
+  <h4>Chọn input, giữ nguyên Gemini Helium</h4>
+  <div class="bang"><table class="ma-tran">
+    <thead><tr><th style="width:17%">Input</th><th>Bắt được scene lỗi</th><th>Nêu đúng lỗi</th><th>Báo sai scene sạch</th><th>Chi phí mỗi scene</th><th>Thời gian mỗi scene</th><th style="width:18%">Điểm mạnh</th><th style="width:20%">Điểm yếu</th></tr></thead>
+    <tbody><tr><th scope="row">Video + frame nhỏ<small>Cách dùng khi so model</small></th><td class="vua">6/12</td><td class="vua">3/12</td><td class="tot">1/12</td><td class="tot">0,017 USD</td><td class="tot">22,5 giây</td><td>Có chuyển động và tiếng.</td><td>Frame rộng 500 px nên chữ và logo nhỏ bị mờ.</td></tr>
+    <tr><th scope="row">Video + frame nhỏ + 5 frame nét<small>Tốt nhất đã đo</small></th><td class="tot">8/12</td><td class="tot">6/12</td><td class="tot">0/11</td><td class="vua">0,028 USD</td><td class="tot">22,5 giây</td><td>Nêu đúng lỗi nhiều gấp đôi, thời gian không đổi.</td><td>Đắt hơn khoảng 60%.</td></tr>
+    <tr><th scope="row">Chỉ frame nét, 2 frame mỗi giây<small>Dùng trong demo</small></th><td>Chưa đo</td><td>Chưa đo</td><td>Chưa đo</td><td>0,13 USD mỗi video 19 giây</td><td>67 giây mỗi video</td><td>Đọc rõ chữ và logo, không cần gửi file video.</td><td>Khó thấy lỗi chuyển động, không có tiếng.</td></tr></tbody></table></div>
+  <p class="chu-giai"><span class="tot">Tốt</span><span class="vua">Trung bình</span><span class="yeu">Yếu</span><span class="phu">Màu so sánh giữa các lựa chọn trong cùng bảng.</span></p>
+  <p style="margin-top:20px;max-width:none">Pipeline chọn Gemini Helium vì phải chạy sau mỗi lần Dream tạo file nên cần nhanh, rẻ và ít báo sai. Với cùng model này, thêm frame nét và yêu cầu so kỹ logo, chữ trong prompt giúp số scene nêu đúng lỗi tăng từ 3 lên 6, trong khi đổi sang Qwen4-Max chỉ được 4. Do đó, nên cải thiện input trước khi đổi sang model đắt hơn.</p>
+  <p style="margin-top:14px;max-width:none">Demo chỉ gửi frame nét vì tài khoản lúc chạy chưa đủ số dư để gửi video. Mỗi đoạn được chấm hai lượt nên chi phí cao hơn một lượt chấm. Khi đưa vào Dream, nên dùng video kèm frame nét để bắt thêm lỗi chuyển động.</p>
+</div></section>
+
+<section id="repair"><div class="w">
+  <h2>Repair: feedback gửi cho Dream</h2>
+  <p>Hai kiểu feedback được thử trên cùng một video và cùng một lỗi decal "1555", mỗi kiểu chạy một lần.</p>
+  <div class="hai-kieu">
+    <div><h3>Kiểu 1: có hướng dẫn cách sửa</h3><pre>Sửa đúng một lỗi trong 1_video_goc.mp4.
+
+LỖI
+16,27–17,67 giây (frame 488–530): decal vàng ở đuôi xe, ngay trên biển số, bị méo thành hai dòng chữ. Decal đúng có biểu tượng điện thoại và số "1555" trên một dòng, như ảnh 2_tem_dung.png.
+
+CÁCH SỬA
+Tách riêng decal khỏi nền trong ảnh PNG, ghép che kín decal cũ ở từng frame. Decal bám theo vị trí, góc nghiêng và kích thước của xe, khớp ánh sáng và độ nét của shot, bị cắt theo mép phải khung hình. Không dùng AI vẽ lại chữ hay số.
+
+GIỮ NGUYÊN
+Mọi thứ ngoài decal này, kể cả decal nhỏ và mờ khi xe hiện lại từ 18,17 giây. Giữ âm thanh, thời lượng, 720×1078, 30 fps. Xuất chất lượng cao.
+
+Nếu phải tạo lại shot bằng AI: dừng lại, báo số credits và chờ tôi đồng ý.
+
+GIAO
+Cả video, kèm ảnh frame 489, 513, 524 và 528.</pre></div>
+    <div><h3>Kiểu 2: chỉ nêu lỗi và expected output</h3><pre>Sửa video1. Ảnh image1 là decal đúng.
+
+LỖI
+16,27–17,67 giây: decal vàng ở đuôi xe, ngay trên biển số, bị méo thành hai dòng chữ, không đọc được.
+
+KẾT QUẢ MONG MUỐN
+- Trong đoạn đó, decal đọc rõ "1555" trên một dòng, giống image1, và trông như dán thật trên xe.
+- Mọi thứ khác trong video giữ nguyên, kể cả âm thanh và thời lượng.
+
+Nếu phải tạo lại shot bằng AI thì hỏi tôi trước.</pre></div>
+  </div>
+  <div class="bang"><table class="ma-tran">
+    <thead><tr><th style="width:30%">Kết quả</th><th>Kiểu 1</th><th>Kiểu 2</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Thời gian sửa</th><td>23 phút</td><td class="tot">8 phút</td></tr>
+    <tr><th scope="row">Credits</th><td>1.446</td><td class="tot">710</td></tr>
+    <tr><th scope="row">Số bước agent thực hiện</th><td>Khoảng 65</td><td class="tot">Khoảng 45</td></tr>
+    <tr><th scope="row">Decal đọc được "1555"</th><td class="tot">Đạt</td><td class="tot">Đạt</td></tr>
+    <tr><th scope="row">Decal giống bản gốc</th><td class="tot">Tốt, còn viền trắng</td><td class="yeu">Hơi nhỏ và tối, mất viền trắng, nhoè ở mép khung</td></tr>
+    <tr><th scope="row">Độ lệch màu ngoài chỗ sửa</th><td class="tot">1,3/255</td><td class="yeu">4,1/255</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:20px">Pipeline chọn kiểu 2 vì nhanh gần gấp ba và tốn khoảng một nửa credits. Phần chất lượng còn thiếu được bù ở hai chỗ: expected output ghi thêm những gì phải giữ nguyên như kích thước, viền và màu, còn Verify chỉ lấy đúng đoạn đã sửa nên màu của phần còn lại không bị đổi.</p>
+</div></section>
+
+<section id="verify"><div class="w">
+  <h2>Verify: kết quả sau khi sửa</h2>
+  <p>Cả 4 lỗi của video Green SM trong demo được gộp vào một feedback kiểu 2.</p>
+  <div class="bang"><table>
+    <thead><tr><th style="width:34%">Bước</th><th style="width:22%">Thời gian</th><th style="width:20%">Chi phí</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+    <tr><td>Detect cả video</td><td>67 giây</td><td>0,13 USD</td><td>Lần chạy đủ các bước, trong ba lần chạy.</td></tr>
+    <tr><td>Repair lần một, 4 lỗi</td><td>53 phút</td><td>6.961 credits</td><td>Gồm 1 clip AI, thời gian chờ user trả lời và sandbox mất kết nối.</td></tr>
+    <tr><td>Ghép mỗi đoạn vào bản cũ</td><td>10 giây</td><td>0 USD</td><td>Chạy bằng code.</td></tr>
+    <tr><td>Verify đoạn logo, bánh xe</td><td>90 giây</td><td>0,07 USD</td><td>Bị loại.</td></tr>
+    <tr><td>Kiểm lại bản gốc</td><td>35 giây</td><td>0,03 USD</td><td>Để biết lỗi mới do bản sửa hay có từ trước.</td></tr>
+    <tr><td>Verify đoạn decal</td><td>77 giây</td><td>0,06 USD</td><td>Được nhận.</td></tr>
+    <tr><td>Repair lần hai, 3 lỗi còn lại</td><td>30 phút</td><td>1.918 credits</td><td>Feedback ghi thêm chỗ lần một chưa đạt. Không dùng clip AI.</td></tr>
+    <tr><td>Verify đoạn sửa lần hai</td><td>95 giây</td><td>0,07 USD</td><td>Được nhận, logo và frame lạ đã đạt.</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:20px">Sau hai lần sửa, 3/4 lỗi đã đạt. Bánh trước đã quay ở phần giữa nhưng vành bánh vẫn đứng yên, nên hệ thống dừng ở giới hạn hai lần, giao bản tốt nhất và ghi chú để user xem lại giây 12,9–14,1.</p>
+  <h3 class="muc-con">Từng lỗi được xử lý thế nào</h3>
+  <div class="loi" id="loi"></div>
+  <h3 class="muc-con">Bản sửa hỏng cũng bị loại</h3>
+  <div class="hong"><figure><img src="assets/bong_doi.jpg" alt="Logo Green SM trên hông xe bị nhân đôi ở bản sửa"><figcaption>Lần một, giây 13,07: hai chữ "G" chồng lệch nhau. Bản này bị loại.</figcaption><img src="assets/bong_doi_lan2.jpg" alt="Logo Green SM rõ nét ở bản sửa lần hai" style="margin-top:14px"><figcaption>Lần hai, cùng frame: logo chỉ còn một lớp chữ. Bản này được nhận.</figcaption></figure>
+  <div><p>Ở lần sửa đầu, Dream viết đúng logo "Green SM" nhưng làm xe và logo bị nhân đôi khi chuyển động. AI judge tự phát hiện điều này trong lúc kiểm lại: "Logo Green SM trên hông xe bị bóng mờ và nhân đôi".</p>
+  <p>Hệ thống kiểm tiếp bản gốc và không thấy lỗi đó, tức là lỗi do bản sửa gây ra. Do đó đoạn này bị loại, còn đoạn decal "1555" vẫn được nhận. Lỗi nhân đôi được đưa vào feedback lần hai và không còn xuất hiện trong bản sửa sau.</p>
+  <p>File Dream trả về cũng lệch màu cả video 4,8/255. Sau khi chỉ lấy đoạn đã sửa và giữ phần còn lại từ bản gốc, độ lệch ngoài đoạn sửa còn 0,28/255. Lỗi này có thể chặn từ gốc: khi tự ghi file mà không khai hệ màu đầu vào, độ lệch và nhãn màu giống hệt file Dream trả về. Do đó, bước xuất video của agent nên khai hệ màu ở cả đầu vào và đầu ra.</p></div></div>
+</div></section>
+
+<section id="thu"><div class="w">
+  <h2>Thử với video của bạn</h2>
+  <p>Có ba mức kiểm để chọn theo nhu cầu, vì kiểm kỹ hơn thì tốn thêm chi phí và thời gian.</p>
+  <div class="thu-o"><label>Video cần kiểm<input type="file" id="thu-0" accept="video/*"></label><label>Bản đã sửa, nếu có<input type="file" id="thu-1" accept="video/*"></label></div>
+  <div class="bang"><table class="ba-muc">
+    <thead><tr><th style="width:21%">Mức kiểm</th><th>Được gì</th><th>Đánh đổi</th><th style="width:25%">Chi phí</th></tr></thead>
+    <tbody><tr><td><label class="muc"><input type="radio" name="thu-muc" value="code" checked> Chỉ đo bằng code</label></td><td>Tìm frame lạ, đoạn đen, bản sửa bị lệch màu hoặc bị đổi ngoài chỗ cần sửa.</td><td>Không đọc được chữ, logo và sản phẩm.</td><td>Miễn phí. Video không rời khỏi máy.</td></tr>
+    <tr><td><label class="muc"><input type="radio" name="thu-muc" value="frame"> Thêm AI xem frame</label></td><td>Thêm chữ sai, logo lệch kiểu, vật biến dạng, các shot không khớp nhau.</td><td>Mỗi giây chỉ xem khoảng 2 frame nên khó thấy lỗi chuyển động.</td><td id="gia-frame">Khoảng 0,04 USD cho mỗi 8 giây video. Chạy thật một lần: 0,12 USD cho video 19 giây.</td></tr>
+    <tr><td><label class="muc"><input type="radio" name="thu-muc" value="video"> Thêm AI xem cả video</label></td><td>Model nhận nguyên file video nên có thêm thông tin về chuyển động.</td><td>Model tự chọn frame để xem nên lỗi rất ngắn vẫn có thể sót. File tối đa 20 MB. Mức này chưa được đo chất lượng.</td><td id="gia-video">Ước tính 0,05–0,10 USD cho video 20 giây, chưa có số đo thật. Key cần số dư từ 1 USD.</td></tr></tbody></table></div>
+  <p class="phu">Hai mức AI dùng Gemini Helium qua OpenRouter và trừ tiền vào key của người thử. Phần đo bằng code luôn chạy kèm. Đây là bản rút gọn, kiểm cả video một lượt nên có thể sót lỗi mà pipeline bắt được.</p>
+  <div id="thu-o-ai" hidden>
+    <div class="thu-o"><label>OpenRouter key<input type="password" id="thu-key" autocomplete="off" spellcheck="false" placeholder="sk-or-…"></label><label>Yêu cầu của video, mỗi dòng một ý, không bắt buộc<textarea id="thu-yc" rows="3" placeholder="Decal vàng ở đuôi xe ghi 1555"></textarea></label></div>
+    <p class="phu">Key chỉ dùng trong lần mở trang này, không được lưu và chỉ gửi tới OpenRouter. Ở hai mức AI, frame hoặc file video cũng được gửi tới OpenRouter, vì vậy không dùng với video nội bộ. Nên tạo key riêng có giới hạn chi tiêu.</p>
+  </div>
+  <div class="nut" style="margin-top:16px"><button type="button" id="thu-chay" class="chinh">Kiểm video</button><button type="button" id="thu-mau">Dùng video Green SM mẫu</button></div>
+  <p id="thu-tt" role="status" class="phu">Thời gian kiểm bằng khoảng thời lượng của video.</p>
+  <div id="thu-kq"></div>
+</div></section>
+
+</main>
+<footer><div class="w">Challenge 4, option A: Self-correcting creative pipeline.</div></footer>
+<script src="ket_qua.js"></script>
+<script src="tieu_chi.js"></script>
+<script src="ai_judge.js"></script>
+<script src="thu_nhanh.js" defer></script>
+<script>
+const K = window.KET_QUA, $ = i => document.getElementById(i), D = 19.13;
+const L = [
+ {id:'logo', ten:'Logo trên hông xe', t:[12.6,14.5], xem:13, thay:'Logo "GREEN SM" in hoa, khác kiểu "Green SM" ở shot sau.', ai:'AI judge, so giữa các shot', cach:'Hỏi user, user chọn "Green SM"'},
+ {id:'banh_xe', ten:'Bánh xe đứng yên', t:[12.9,14.1], xem:13.2, thay:'Xe đang chạy nhưng bánh trước không quay.', ai:'AI judge', cach:'Sửa cùng clip với logo'},
+ {id:'frame_la', ten:'Frame lạ', t:[14.63,14.7], xem:14.65, dai:1, thay:'Khi chuyển từ shot hông xe sang shot đầu xe, 2 frame đuôi xe của một shot khác loé lên trong 0,07 giây.', ai:'Code đo', cach:'Sửa kèm, không hỏi'},
+ {id:'tem', ten:'Decal "1555" bị méo', t:[16.27,18.97], xem:16.7, thay:'Chữ đọc ra "TEGG TAX3" thay vì "1555".', ai:'AI judge, có lượt đọc lại', cach:'Tự sửa'}];
+const kq = v => ({nhan: ['dat','Đã sửa, được nhận'], loai: ['hong','Bản sửa bị loại, giữ bản cũ'], ghi_chu: ['doi','Đỡ hơn nhưng chưa đạt, có ghi chú cho user']})[v];
+$('loi').innerHTML = L.map(x => { const [c, s] = kq(K.loi[x.id]);
+  return `<article class="mot${x.dai ? ' dai' : ''}"><figure><img src="assets/${x.id}${x.dai ? '_dai' : ''}_truoc.jpg" alt="${x.thay.replace(/"/g,'&quot;')}"><figcaption>${x.dai ? 'Bản gốc, 4 frame liên tiếp. Hai frame khung đỏ bị chen vào giữa' : 'Bản gốc, giây ' + String(x.xem).replace('.',',')}</figcaption></figure>
+  <figure>${K.video_sau ? `<img src="assets/${x.id}${x.dai ? '_dai' : ''}_sau.jpg" alt="Cùng vị trí ở bản đã sửa">` : '<div class="cho">Đang chờ kiểm lại</div>'}<figcaption>${K.loi[x.id] === 'loai' ? 'Bản được giao, giữ như gốc' : x.dai ? 'Bản được giao, chuyển thẳng sang shot sau' : 'Bản được giao'}</figcaption></figure>
+  <div><h3>${x.ten}</h3><p>${x.thay}</p><dl><dt>Vị trí</dt><dd>${x.t.map(n=>String(n).replace('.',',')).join('–')} giây</dd><dt>Tìm ra bởi</dt><dd>${x.ai}</dd><dt>Xử lý</dt><dd>${x.cach}</dd><dt>Kết quả</dt><dd class="kq ${c}">${s}</dd></dl></div></article>`}).join('');
+$('so-dat').textContent = Object.values(K.loi).filter(v => v === 'nhan').length + '/4';
+const v1 = $('v1'); let v2 = null;
+if (K.video_sau) { v2 = document.createElement('video'); Object.assign(v2, {src: K.video_sau + '#t=16.7', muted: true, playsInline: true, preload: 'metadata', controls: true}); $('o-sau').replaceWith(v2); }
+L.forEach(x => { const i = document.createElement('i'); i.style.left = x.t[0] / D * 100 + '%'; i.style.width = (x.t[1] - x.t[0]) / D * 100 + '%'; $('duong').prepend(i);
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = x.ten; b.setAttribute('aria-pressed', x.id === 'tem');
+  b.onclick = () => { [v1, v2].forEach(v => { if (v) { v.pause(); v.currentTime = x.xem; } }); document.querySelectorAll('#nut button').forEach(y => y.setAttribute('aria-pressed', y === b)); }; $('nut').append(b); });
+const kim = () => $('kim').style.left = Math.min(100, v1.currentTime / D * 100) + '%'; ['timeupdate','seeked','loadedmetadata'].forEach(e => v1.addEventListener(e, kim)); $('kim').style.left = 16.7 / D * 100 + '%';
+v1.addEventListener('play', () => { if (v2) { v2.currentTime = v1.currentTime; v2.play(); } }); v1.addEventListener('pause', () => v2 && v2.pause());
+const S = [['Tìm lỗi cả video', '67 giây', 67, '0,13 USD'], ['Dream sửa 1 lỗi', '8 phút', 480, '710 credits'], ['Dream sửa 4 lỗi, lần một', '53 phút', 3180, '6.961 credits']];
+$('thanh').innerHTML = S.map(x => `<div class="hang"><div>${x[0]}<small>${x[3]}</small></div><div class="cot"><i style="width:${x[2] / 3180 * 74}%"></i><span>${x[1]}</span></div></div>`).join('');
+const A = [...document.querySelectorAll('.muc-luc a')], P = A.map(a => $(a.hash.slice(1)));
+const danhDau = () => { let k = P.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .35); if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) k = A.length - 1; A.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+addEventListener('scroll', danhDau, {passive: true}); danhDau();
+</script>
+</body>
+</html>
