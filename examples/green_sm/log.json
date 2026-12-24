@@ -1,0 +1,283 @@
+{
+ "checklist": [
+  {
+   "id": "tem",
+   "question": "Decal vàng có biểu tượng điện thoại ở đuôi xe taxi ghi số gì?",
+   "expected": "1555"
+  },
+  {
+   "id": "bien_so",
+   "question": "Biển số màu vàng ở đuôi xe taxi ghi gì?",
+   "expected": "GREEN SM"
+  },
+  {
+   "id": "mau_xe",
+   "question": "Xe taxi màu gì?",
+   "expected": "Xe taxi màu xanh ngọc"
+  },
+  {
+   "id": "moi_1",
+   "question": "Mọi shot có vật này đã đúng như sau chưa: Logo trên hông xe viết \"Green SM\" (chữ \"reen\" viết thường), cùng kiểu với logo ở giây 15; vẫn nằm sau các thông số trên màn hình",
+   "expected": "Logo trên hông xe viết \"Green SM\" (chữ \"reen\" viết thường), cùng kiểu với logo ở giây 15; vẫn nằm sau các thông số trên màn hình"
+  },
+  {
+   "id": "moi_2",
+   "question": "File có đúng như sau không: Hình ảnh xe chuyển động mượt mà liên tục.",
+   "expected": "Bánh xe quay tự nhiên theo tốc độ xe đang chạy"
+  },
+  {
+   "id": "moi_3",
+   "question": "Có đúng không: Ở giây 14.63, chuyển thẳng từ shot trước sang shot sau, không có frame lạ",
+   "expected": "Ở giây 14.63, chuyển thẳng từ shot trước sang shot sau, không có frame lạ"
+  },
+  {
+   "id": "moi_4",
+   "question": "File có đúng như sau không: Logo Green SM trên hông xe hiển thị sắc nét, không bị bóng đôi",
+   "expected": "Logo Green SM trên hông xe hiển thị sắc nét, không bị bóng đôi"
+  }
+ ],
+ "versions": [
+  {
+   "file": "video_goc.mp4",
+   "accepted": true,
+   "fixed": [],
+   "results": {
+    "tem": {
+     "status": "fail",
+     "evidence": "Chữ bị méo hoặc sai, đọc ra \"TEGG TAX3\", \"T555 TAAS\"",
+     "t": 16.37
+    },
+    "bien_so": {
+     "status": "pass",
+     "evidence": "Chữ hiển thị đúng GREEN SM, khớp expected.",
+     "t": 0.0
+    },
+    "mau_xe": {
+     "status": "pass",
+     "evidence": "Màu xe nhất quán và khớp với mô tả xanh ngọc.",
+     "t": 0.0
+    },
+    "moi_1": {
+     "status": "fail",
+     "evidence": "Logo trên hông xe viết \"GREEN SM\" in hoa, kèm dòng \"XE TAXI\", khác với logo ở giây 15",
+     "t": 12.6
+    },
+    "moi_2": {
+     "status": "fail",
+     "evidence": "Bánh xe trước đứng yên dù xe đang chạy",
+     "t": 12.9
+    },
+    "moi_3": {
+     "status": "fail",
+     "evidence": "2 frame lạ loé lên giữa hai shot",
+     "t": 14.63
+    },
+    "moi_4": {
+     "status": "pass",
+     "seen": "Ở các giây 1.53–2.70 thấy logo V và dòng chữ \"GREEN SM\", \"XE TAXI\" trên hông xe (chồng lấn một phần với giao diện HUD góc trên phải), nét chữ rõ ràng, không có bóng đôi. Ở giây 3.53 thấy rõ logo V và chữ \"Green SM\" (chữ \"Green\" màu trắng, \"SM\" màu vàng) trên vè trước bên hông xe, hiển thị rõ ràng, không bị bóng đôi hay nhân hình.",
+     "evidence": "Logo Green SM trên hông xe ở các frame 1.53–2.70 và 3.53 hiển thị rõ nét, không xuất hiện hiện tượng bóng đôi.",
+     "t": 11.5
+    }
+   },
+   "doubts": [
+    {
+     "evidence": "Chưa kiểm được phần so các shot",
+     "code": null
+    },
+    {
+     "evidence": "Cuối video xuất hiện khung hình đen hoàn toàn ở giây 7.53 và 7.6.",
+     "t": 19.03,
+     "code": "Q8"
+    },
+    {
+     "evidence": "Hai lần xem trái nhau. Lần 1 ghi: Nhân vật nam chính giữ nguyên kiểu tóc và trang phục ở các ô xuất hiện (1.1s và 2.8s).",
+     "code": "Q5"
+    },
+    {
+     "evidence": "2 frame lạ loé lên giữa hai shot",
+     "t": 14.63,
+     "code": "Q8"
+    }
+   ],
+   "seconds": 35.2,
+   "usd": null
+  },
+  {
+   "file": "video_ghep_2.mp4",
+   "accepted": false,
+   "fixed": [
+    "moi_1",
+    "moi_2",
+    "moi_3"
+   ],
+   "results": {
+    "tem": {
+     "status": "fail",
+     "evidence": "Chữ bị méo hoặc sai, đọc ra \"TEGG TAX3\", \"T555 TAAS\"",
+     "t": 16.37
+    },
+    "bien_so": {
+     "status": "pass",
+     "seen": "Biển số vàng ở đuôi xe ghi GREEN SM",
+     "evidence": "Biển số hiển thị đúng chữ GREEN SM",
+     "t": 11.5
+    },
+    "mau_xe": {
+     "status": "pass",
+     "seen": "Xe taxi màu xanh ngọc",
+     "evidence": "Màu xe xanh ngọc thống nhất qua các cảnh",
+     "t": 11.5
+    },
+    "moi_1": {
+     "status": "pass",
+     "seen": "Ở các shot thấy rõ hông xe là 13.1s và 15.0s: đều có logo chữ \"V\" kèm chữ \"Green SM\" màu trắng (\"G\" và \"SM\" viết hoa, \"reen\" viết thường) cùng kiểu chữ và bố cục. Các thông số trên màn hình (HUD) hiển thị đè lên phía trên bình thường, logo nằm hoàn toàn phía sau/dưới lớp thông số.",
+     "evidence": "Cả 13.1s và 15.0s đều hiển thị logo \"Green SM\" viết đúng kiểu chữ (\"reen\" viết thường) và nằm sau các thông số trên màn hình."
+    },
+    "moi_2": {
+     "status": "unsure",
+     "seen": "Bánh xe có hiệu ứng mờ chuyển động khi chạy trên cầu, tâm bánh hơi méo nhẹ ở một số frame",
+     "evidence": "Khó xác nhận độ mượt liên tục của vòng quay bánh xe chỉ qua các frame rời",
+     "t": 13.07
+    },
+    "moi_3": {
+     "status": "pass",
+     "evidence": "Code đo lại: đạt"
+    },
+    "moi_4": {
+     "status": "fail",
+     "evidence": "Logo Green SM trên hông xe bị bóng mờ và nhân đôi khi đang chuyển động",
+     "t": 13.07
+    }
+   },
+   "doubts": [
+    {
+     "evidence": "Cuối đoạn video xuất hiện các khung hình đen hoàn toàn",
+     "t": 19.03,
+     "code": "Q8"
+    }
+   ],
+   "seconds": 89.6,
+   "usd": 0
+  },
+  {
+   "file": "video_ghep_3.mp4",
+   "accepted": true,
+   "fixed": [
+    "tem"
+   ],
+   "results": {
+    "tem": {
+     "status": "pass",
+     "seen": "Ở giây 3.13, tem vàng trên đuôi xe mờ/khác số (không đọc rõ 1555). Ở giây 4.87 và 5.43, tem vàng ghi rõ số \"1555\".",
+     "evidence": "Lượt đọc lại: đúng ở mọi giây đọc rõ"
+    },
+    "bien_so": {
+     "status": "pass",
+     "seen": "Biển số màu vàng ở đuôi xe ghi \"GREEN SM\" trong các frame thấy đuôi xe (3.13s, 4.3s, 4.87s, 5.43s).",
+     "evidence": "Khớp \"GREEN SM\".",
+     "t": 11.5
+    },
+    "mau_xe": {
+     "status": "pass",
+     "seen": "Xe taxi màu xanh ngọc xuyên suốt các frame xuất hiện xe.",
+     "evidence": "Khớp màu xanh ngọc.",
+     "t": 11.5
+    },
+    "moi_1": {
+     "status": "fail",
+     "evidence": "Logo trên hông xe viết \"GREEN SM\" in hoa, kèm dòng \"XE TAXI\", khác với logo ở giây 15",
+     "t": 12.6
+    },
+    "moi_2": {
+     "status": "fail",
+     "evidence": "Bánh xe trước đứng yên dù xe đang chạy",
+     "t": 12.9
+    },
+    "moi_3": {
+     "status": "fail",
+     "evidence": "2 frame lạ loé lên giữa hai shot",
+     "t": 14.63
+    },
+    "moi_4": {
+     "status": "pass",
+     "seen": "Ở giây 3.53 (và 1.53-2.7), logo Green SM trên hông xe hiển thị rõ nét, không bị bóng đôi.",
+     "evidence": "Logo sắc nét, không bị nhân đôi.",
+     "t": 11.5
+    }
+   },
+   "doubts": [
+    {
+     "evidence": "Xuất hiện khung hình đen hoàn toàn ở cuối video (7.53s và 7.6s).",
+     "t": 19.03,
+     "code": "Q8"
+    }
+   ],
+   "seconds": 76.5,
+   "usd": 0
+  },
+  {
+   "file": "video_ghep_4.mp4",
+   "accepted": true,
+   "fixed": [
+    "moi_1",
+    "moi_2",
+    "moi_3"
+   ],
+   "results": {
+    "tem": {
+     "status": "pass",
+     "seen": "Decal vàng ở đuôi xe ghi số '1555' kèm biểu tượng điện thoại (rõ ở 4.87s và 5.43s).",
+     "evidence": "Lượt đọc lại: đúng ở mọi giây đọc rõ",
+     "t": 11.5
+    },
+    "bien_so": {
+     "status": "pass",
+     "seen": "Biển số vàng ở đuôi xe ghi 'GREEN SM' (rõ ở 4.87s và 5.43s).",
+     "evidence": "Khớp chữ GREEN SM.",
+     "t": 11.5
+    },
+    "mau_xe": {
+     "status": "pass",
+     "seen": "Xe taxi màu xanh ngọc xuyên suốt video.",
+     "evidence": "Đúng màu xanh ngọc.",
+     "t": 11.5
+    },
+    "moi_1": {
+     "status": "pass",
+     "seen": "Ở giây 13.1s, trên hông xe màu xanh có thấy logo màu trắng dạng chữ \"V\" (kèm nét cam) và chữ \"Gree\" (chữ \"ree\" viết thường) nằm ngay phía sau các thông số trên màn hình (phần \"n SM\" bị che bởi đồng hồ, tiền và biểu tượng vô lăng ở góc trên phải). Ở giây 15.0s, hông xe hiện rõ toàn bộ logo \"V Green SM\" với chữ \"reen\" viết thường, cùng kiểu chữ và màu sắc trắng như ở giây 13.1s.",
+     "evidence": "Logo trên hông xe ở giây 13.1s đúng là chữ \"Gree...\" (viết thường) cùng kiểu với \"Green SM\" ở giây 15.0s và vẫn nằm phía sau các thông số hiển thị trên màn hình."
+    },
+    "moi_2": {
+     "status": "fail",
+     "seen": "Từ 1.53s đến 2.3s khung hình đứng yên, và đến 2.9s khe sáng dưới mâm bánh xe vẫn không đổi vị trí.",
+     "evidence": "Xe bị khựng hình và bánh xe không quay tự nhiên theo tốc độ chạy.",
+     "t": 13.03
+    },
+    "moi_3": {
+     "status": "pass",
+     "evidence": "Code đo lại: đạt"
+    },
+    "moi_4": {
+     "status": "pass",
+     "seen": "Logo 'Green SM' (chữ 'reen' viết thường) trên hông xe sắc nét ở 3.5s, không bị bóng đôi.",
+     "evidence": "Hiển thị rõ ràng, không lỗi bóng đôi.",
+     "t": 11.5
+    }
+   },
+   "doubts": [
+    {
+     "evidence": "Cuối video (7.53s và 7.6s) xuất hiện khung hình đen hoàn toàn.",
+     "t": 19.03,
+     "code": "Q8"
+    },
+    {
+     "evidence": "Có thể có thay đổi ngoài phần được yêu cầu sửa",
+     "t": 11.5,
+     "code": "side"
+    }
+   ],
+   "seconds": 94.9,
+   "usd": 0
+  }
+ ]
+}

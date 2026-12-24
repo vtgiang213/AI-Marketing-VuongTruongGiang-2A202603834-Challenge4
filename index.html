@@ -85,9 +85,9 @@ footer{padding:48px 0 64px;color:var(--phu);font-size:15px}
     <tbody><tr><th scope="row">Keyframe-first<span class="mo-ta">Tạo ảnh trước, sau đó gen shot từ ảnh.</span></th><td><ol class="chang"><li><span>Keyframe</span><b>Kiểm</b></li><li><span>Từng shot</span><b>Kiểm</b></li><li><span>Video cuối</span><b>Kiểm</b></li></ol></td><td>Sửa keyframe trước khi gen shot, nên lỗi không lan sang các shot dùng ảnh đó.</td></tr>
     <tr><th scope="row">Shot-by-shot<span class="mo-ta">Gen từng shot rồi ghép lại.</span></th><td><ol class="chang"><li><span>Từng shot</span><b>Kiểm</b></li><li><span>Video cuối</span><b>Kiểm</b></li></ol></td><td>Chỉ gen lại shot bị lỗi, các shot đã đạt được giữ nguyên.</td></tr>
     <tr><th scope="row">Whole-video<span class="mo-ta">Gen cả video trong một lần.</span></th><td><ol class="chang"><li><span>Video cuối</span><b>Kiểm</b></li></ol></td><td>Sửa đúng đoạn bị lỗi trên video, phần còn lại lấy từ bản cũ.</td></tr></tbody></table></div>
-  <h3 class="muc-con">Vì sao nên kiểm sớm: tìm lỗi mất khoảng một phút, sửa trên video đã ghép mất tới 53 phút</h3>
+  <h3 class="muc-con">Vì sao nên kiểm sớm: tìm lỗi mất khoảng một phút, sửa trên video đã ghép mất tới 51 phút</h3>
   <div class="thanh" id="thanh"></div>
-  <p class="phu" style="margin-top:18px">Đo trên video Green SM dài 19 giây, ở bước kiểm video cuối. Lượt sửa 4 lỗi gồm cả thời gian chờ user và sandbox mất kết nối. Bước kiểm keyframe và từng shot mới chạy qua mô phỏng.</p>
+  <p class="phu" style="margin-top:18px">Đo trên video Green SM dài 19 giây, ở bước kiểm video cuối. Lượt sửa 4 lỗi gồm cả thời gian sandbox mất kết nối. Bước kiểm keyframe và từng shot mới chạy qua mô phỏng.</p>
 </div></section>
 
 <section id="demo"><div class="w">
@@ -96,7 +96,7 @@ footer{padding:48px 0 64px;color:var(--phu);font-size:15px}
   <div class="mo">
   <dl class="so">
       <div><dt>vấn đề hệ thống tự tìm ra</dt><dd>4</dd></div>
-      <div><dt>câu hỏi cần user trả lời</dt><dd>1</dd></div>
+      <div><dt>câu hỏi về lỗi cần user trả lời</dt><dd>1</dd></div>
       <div><dt>lỗi đã sửa xong và được nhận</dt><dd id="so-dat">…</dd></div>
   </dl>
   <div>
@@ -120,7 +120,7 @@ footer{padding:48px 0 64px;color:var(--phu);font-size:15px}
     <rect x="432" y="336" width="168" height="80" rx="8"/><rect x="722" y="336" width="172" height="80" rx="8"/><rect x="910" y="336" width="150" height="80" rx="8"/></g>
     <g class="ten"><text x="108" y="118">Dream tạo file</text><text x="312" y="118">Detect</text><text x="516" y="118">Triage</text><text x="720" y="118">Repair</text><text x="948" y="118">Verify</text><text x="516" y="370">Một câu hỏi</text><text x="808" y="370">Video hoàn chỉnh</text><text x="985" y="370">Bản tốt nhất</text></g>
     <g class="ta"><text x="108" y="140">Keyframe, từng shot</text><text x="108" y="159">hoặc cả video</text><text x="312" y="140">Code đo kỹ thuật,</text><text x="312" y="159">AI judge đọc nội dung</text><text x="516" y="140">Lỗi rõ thì tự sửa,</text><text x="516" y="159">mơ hồ thì hỏi</text><text x="720" y="140">Dream sửa theo lỗi và</text><text x="720" y="159">expected output</text><text x="948" y="140">Kiểm riêng từng đoạn,</text><text x="948" y="159">có lỗi mới thì loại đoạn đó</text><text x="516" y="393">khi cần biết ý muốn</text><text x="808" y="393">không cần làm gì</text><text x="985" y="393">kèm ghi chú</text></g>
-    <g class="gio"><text x="312" y="185">67 giây</text><text x="720" y="185">53 phút</text><text x="948" y="185">3,4 phút</text></g>
+    <g class="gio"><text x="312" y="185">67 giây</text><text x="720" y="185">51 phút</text><text x="948" y="185">3,4 phút</text></g>
     <g class="day"><path d="M192 144H226"/><path d="M396 144H430"/><path d="M600 144H634"/><path d="M804 144H838"/><path d="M948 88V62H720V86"/><path d="M516 200V334"/><path d="M600 376H690V202"/><path d="M866 200V334"/><path d="M990 200V334"/></g>
     <g class="nhan"><text x="834" y="52" text-anchor="middle">Chưa đạt thì sửa lại, tối đa 2 lần</text><text x="312" y="222" text-anchor="middle">Không có lỗi thì giao luôn</text><text x="506" y="238" text-anchor="end">Mơ hồ</text><text x="680" y="238" text-anchor="end">User trả lời</text><text x="856" y="238" text-anchor="end">Đạt</text><text x="1000" y="238">Hết 2 lần</text></g>
   </svg>
@@ -129,7 +129,7 @@ footer{padding:48px 0 64px;color:var(--phu);font-size:15px}
     <li><b>Detect</b><span>Code đo lỗi kỹ thuật, AI judge đọc nội dung. Không có lỗi thì giao luôn. <em>67 giây</em></span></li>
     <li><b>Triage</b><span>Lỗi rõ thì tự sửa. Chỗ mơ hồ thì hỏi.</span></li>
     <li class="user"><b>User thấy: một câu hỏi</b><span>Chỉ khi cần biết ý muốn.</span></li>
-    <li><b>Repair</b><span>Dream sửa theo lỗi và expected output. <em>53 phút</em></span></li>
+    <li><b>Repair</b><span>Dream sửa theo lỗi và expected output. <em>51 phút</em></span></li>
     <li><b>Verify</b><span>Kiểm riêng từng đoạn. Chưa đạt thì quay lại Repair, tối đa 2 lần. <em>3,4 phút</em></span></li>
     <li class="user"><b>User thấy: video hoàn chỉnh</b><span>Hoặc bản tốt nhất kèm ghi chú sau 2 lần chưa đạt.</span></li>
   </ol>
@@ -220,18 +220,12 @@ Nếu phải tạo lại shot bằng AI thì hỏi tôi trước.</pre></div>
 <section id="verify"><div class="w">
   <h2>Verify: kết quả sau khi sửa</h2>
   <p>Cả 4 lỗi của video Green SM trong demo được gộp vào một feedback kiểu 2.</p>
-  <div class="bang"><table>
-    <thead><tr><th style="width:34%">Bước</th><th style="width:22%">Thời gian</th><th style="width:20%">Chi phí</th><th>Ghi chú</th></tr></thead>
-    <tbody>
-    <tr><td>Detect cả video</td><td>67 giây</td><td>0,13 USD</td><td>Lần chạy đủ các bước, trong ba lần chạy.</td></tr>
-    <tr><td>Repair lần một, 4 lỗi</td><td>53 phút</td><td>6.961 credits</td><td>Gồm 1 clip AI, thời gian chờ user trả lời và sandbox mất kết nối.</td></tr>
-    <tr><td>Ghép mỗi đoạn vào bản cũ</td><td>10 giây</td><td>0 USD</td><td>Chạy bằng code.</td></tr>
-    <tr><td>Verify đoạn logo, bánh xe</td><td>90 giây</td><td>0,07 USD</td><td>Bị loại.</td></tr>
-    <tr><td>Kiểm lại bản gốc</td><td>35 giây</td><td>0,03 USD</td><td>Để biết lỗi mới do bản sửa hay có từ trước.</td></tr>
-    <tr><td>Verify đoạn decal</td><td>77 giây</td><td>0,06 USD</td><td>Được nhận.</td></tr>
-    <tr><td>Repair lần hai, 3 lỗi còn lại</td><td>30 phút</td><td>1.918 credits</td><td>Feedback ghi thêm chỗ lần một chưa đạt. Không dùng clip AI.</td></tr>
-    <tr><td>Verify đoạn sửa lần hai</td><td>95 giây</td><td>0,07 USD</td><td>Được nhận, logo và frame lạ đã đạt.</td></tr>
-    </tbody></table></div>
+  <div class="bang"><table class="ma-tran">
+    <thead><tr><th style="width:15%">Lượt</th><th style="width:17%">Dream sửa</th><th style="width:17%">Pipeline kiểm</th><th style="width:12%">Lỗi đã đạt</th><th>Kết quả</th></tr></thead>
+    <tbody><tr><th scope="row">Tìm lỗi</th><td>Lượt này chỉ tìm lỗi</td><td>67 giây<br>0,13 USD</td><td class=""><b>0/4</b></td><td>Tìm ra 4 lỗi: logo, bánh xe, frame lạ, decal.</td></tr>
+    <tr><th scope="row">Sửa lần một</th><td>51 phút<br>6.961 credits</td><td>3,4 phút<br>0,16 USD</td><td class="vua"><b>1/4</b></td><td>Nhận đoạn decal. Loại đoạn có logo, bánh xe và frame lạ vì bản sửa làm logo bị nhân đôi.</td></tr>
+    <tr><th scope="row">Sửa lần hai</th><td>30 phút<br>1.918 credits</td><td>95 giây<br>0,07 USD</td><td class="tot"><b>3/4</b></td><td>Nhận đoạn sửa. Logo và frame lạ đã đạt, bánh xe chưa đạt.</td></tr></tbody></table></div>
+  <p class="phu" style="margin-top:12px">Lần một lâu hơn vì Dream phải tạo lại 1 clip AI và sandbox bị mất kết nối giữa chừng.</p>
   <p style="margin-top:20px">Sau hai lần sửa, 3/4 lỗi đã đạt. Bánh trước đã quay ở phần giữa nhưng vành bánh vẫn đứng yên, nên hệ thống dừng ở giới hạn hai lần, giao bản tốt nhất và ghi chú để user xem lại giây 12,9–14,1.</p>
   <h3 class="muc-con">Từng lỗi được xử lý thế nào</h3>
   <div class="loi" id="loi"></div>
@@ -262,7 +256,7 @@ Nếu phải tạo lại shot bằng AI thì hỏi tôi trước.</pre></div>
 </div></section>
 
 </main>
-<footer><div class="w">Challenge 4, option A: Self-correcting creative pipeline.</div></footer>
+<footer><div class="w">Challenge 4, option A: Self-correcting creative pipeline. <a href="https://github.com/vtgiang213/AI-Marketing-VuongTruongGiang-2A202603834-Challenge4">Xem code và log của demo</a></div></footer>
 <script src="ket_qua.js"></script>
 <script src="tieu_chi.js"></script>
 <script src="ai_judge.js"></script>
@@ -287,8 +281,8 @@ L.forEach(x => { const i = document.createElement('i'); i.style.left = x.t[0] / 
   b.onclick = () => { [v1, v2].forEach(v => { if (v) { v.pause(); v.currentTime = x.xem; } }); document.querySelectorAll('#nut button').forEach(y => y.setAttribute('aria-pressed', y === b)); }; $('nut').append(b); });
 const kim = () => $('kim').style.left = Math.min(100, v1.currentTime / D * 100) + '%'; ['timeupdate','seeked','loadedmetadata'].forEach(e => v1.addEventListener(e, kim)); $('kim').style.left = 16.7 / D * 100 + '%';
 v1.addEventListener('play', () => { if (v2) { v2.currentTime = v1.currentTime; v2.play(); } }); v1.addEventListener('pause', () => v2 && v2.pause());
-const S = [['Tìm lỗi cả video', '67 giây', 67, '0,13 USD'], ['Dream sửa 1 lỗi', '8 phút', 480, '710 credits'], ['Dream sửa 4 lỗi, lần một', '53 phút', 3180, '6.961 credits']];
-$('thanh').innerHTML = S.map(x => `<div class="hang"><div>${x[0]}<small>${x[3]}</small></div><div class="cot"><i style="width:${x[2] / 3180 * 74}%"></i><span>${x[1]}</span></div></div>`).join('');
+const S = [['Tìm lỗi cả video', '67 giây', 67, '0,13 USD'], ['Dream sửa 1 lỗi', '8 phút', 480, '710 credits'], ['Dream sửa 4 lỗi, lần một', '51 phút', 3060, '6.961 credits']];
+$('thanh').innerHTML = S.map(x => `<div class="hang"><div>${x[0]}<small>${x[3]}</small></div><div class="cot"><i style="width:${x[2] / 3060 * 74}%"></i><span>${x[1]}</span></div></div>`).join('');
 const A = [...document.querySelectorAll('.muc-luc a')], P = A.map(a => $(a.hash.slice(1)));
 const danhDau = () => { let k = P.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .35); if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) k = A.length - 1; A.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
 addEventListener('scroll', danhDau, {passive: true}); danhDau();

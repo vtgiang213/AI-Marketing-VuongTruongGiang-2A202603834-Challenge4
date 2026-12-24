@@ -1,0 +1,18 @@
+Sửa video1.
+
+LỖI
+1. 12,6–14,5 giây: Logo trên hông xe viết "GREEN SM" in hoa, kèm dòng "XE TAXI", khác với logo ở giây 15.
+2. 12,9–14,1 giây: Bánh xe trước đứng yên dù xe đang chạy.
+3. 14,63–14,7 giây: 2 frame lạ loé lên giữa hai shot.
+
+KẾT QUẢ MONG MUỐN
+1. Logo trên hông xe viết "Green SM" (chữ "reen" viết thường), cùng kiểu với logo ở giây 15; vẫn nằm sau các thông số trên màn hình.
+2. Bánh xe quay tự nhiên theo tốc độ xe đang chạy.
+3. Ở giây 14.63, chuyển thẳng từ shot trước sang shot sau, không có frame lạ.
+- Chỗ được sửa vẫn giữ kích thước, viền và vị trí như cũ, trông tự nhiên trong suốt đoạn, kể cả khi ra tới mép khung hình.
+- Mọi thứ khác giữ nguyên: màu và độ sáng của cả video, chữ khác, chuyển động, âm thanh, thời lượng 19,1 giây, khung hình 720×1078.
+
+LẦN SỬA TRƯỚC CHƯA ĐẠT
+- Logo Green SM trên hông xe bị bóng mờ và nhân đôi khi đang chuyển động.
+
+Nếu phải tạo lại shot bằng AI thì hỏi tôi trước.

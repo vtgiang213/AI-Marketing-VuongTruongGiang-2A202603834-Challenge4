@@ -1,0 +1,48 @@
+{
+ "name": "green_sm_ca_video",
+ "budget": 10000,
+ "cost": {
+  "image": 600,
+  "video": 4750,
+  "asset": 0
+ },
+ "checklist": [
+  {
+   "id": "tem",
+   "kind": "text",
+   "question": "Decal vàng có biểu tượng điện thoại ở đuôi xe taxi ghi số gì?",
+   "expected": "1555",
+   "en": "The yellow phone decal on the rear of the taxi reads \"1555\".",
+   "must": true
+  },
+  {
+   "id": "bien_so",
+   "kind": "text",
+   "question": "Biển số màu vàng ở đuôi xe taxi ghi gì?",
+   "expected": "GREEN SM",
+   "en": "The yellow rear plate of the taxi reads \"GREEN SM\"."
+  },
+  {
+   "id": "mau_xe",
+   "kind": "color",
+   "question": "Xe taxi màu gì?",
+   "expected": "Xe taxi màu xanh ngọc",
+   "en": "The taxi is teal."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "video",
+   "kind": "video",
+   "final": true,
+   "fix_cost": 1500,
+   "parents": [],
+   "ref": {
+    "id": "video_goc.mp4",
+    "file": "video_goc.mp4"
+   }
+  }
+ ],
+ "conflicts": [],
+ "warnings": []
+}

@@ -1,0 +1,281 @@
+{
+  "_doc": "required: vi phạm thì Chặn. recommended: vi phạm thì Cân nhắc. unverified hoặc value null: trả về Không chắc, không tự đoán.",
+  "facebook_feed": {
+    "label": "Facebook Feed",
+    "checked": "2026-12-23",
+    "aspect_ratios_accepted": {
+      "value": null,
+      "level": "unverified",
+      "source": null
+    },
+    "aspect_ratio_preferred": {
+      "value": "4:5",
+      "level": "recommended",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed"
+    },
+    "min_width_px": {
+      "value": 120,
+      "level": "required",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed"
+    },
+    "min_height_px": {
+      "value": 120,
+      "level": "required",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed"
+    },
+    "preferred_resolution": {
+      "value": [
+        1440,
+        1800
+      ],
+      "level": "recommended",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed"
+    },
+    "formats": {
+      "value": [
+        "mp4",
+        "mov",
+        "gif"
+      ],
+      "level": "recommended",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed"
+    },
+    "safe_zone": {
+      "value": null,
+      "level": "unverified",
+      "source": null
+    },
+    "ai_label": {
+      "value": null,
+      "level": "unverified",
+      "source": null
+    },
+    "music": {
+      "value": "Không dùng nhạc cho mục đích thương mại nếu chưa có quyền",
+      "level": "required",
+      "source": "https://www.facebook.com/legal/music_guidelines"
+    },
+    "organic": {
+      "formats": {
+        "value": [
+          "mp4",
+          "mov"
+        ],
+        "level": "recommended",
+        "source": "https://www.facebook.com/help/218673814818907"
+      }
+    }
+  },
+  "_modes": "Phần chính là yêu cầu quảng cáo. 'organic' chỉ ghi chỗ bài đăng thường khác. Mục không ghi trong 'organic' là chưa xác minh cho bài đăng thường. Mục đích 'both' (đăng rồi đẩy quảng cáo, hoặc dùng cả hai) phải đạt cả hai phần.",
+  "tiktok": {
+    "label": "TikTok In-Feed",
+    "checked": "2026-12-23",
+    "aspect_ratios_accepted": {
+      "value": [
+        "9:16",
+        "16:9",
+        "1:1"
+      ],
+      "level": "required",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en"
+    },
+    "aspect_ratio_preferred": {
+      "value": "9:16",
+      "level": "recommended",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en"
+    },
+    "min_resolution": {
+      "value": {
+        "9:16": [
+          540,
+          960
+        ],
+        "16:9": [
+          960,
+          540
+        ],
+        "1:1": [
+          640,
+          640
+        ]
+      },
+      "level": "required",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en"
+    },
+    "formats": {
+      "value": [
+        "mp4",
+        "mov",
+        "mpeg",
+        "3gp",
+        "avi"
+      ],
+      "level": "required",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en"
+    },
+    "max_size_mb": {
+      "value": 500,
+      "level": "required",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en"
+    },
+    "min_bitrate_kbps": {
+      "value": 516,
+      "level": "required",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en"
+    },
+    "safe_zone": {
+      "value": null,
+      "level": "recommended",
+      "source": "https://ads.tiktok.com/help/article/video-ads-specifications?lang=en",
+      "note": "TikTok cung cấp file mẫu tải về, chưa lấy số đo"
+    },
+    "ai_label": {
+      "value": "Bật nhãn nếu video do AI tạo hoàn toàn hoặc chỉnh sửa đáng kể",
+      "level": "required",
+      "source": "https://ads.tiktok.com/resources/help/article/add-disclaimers-to-ads?lang=en"
+    },
+    "organic": {
+      "ai_label": {
+        "value": "Gắn nhãn nội dung AI hoặc chỉnh sửa đáng kể có bối cảnh, người trông như thật",
+        "level": "required",
+        "source": "https://www.tiktok.com/community-guidelines/en/integrity-authenticity"
+      },
+      "formats": {
+        "value": [
+          "mp4",
+          "webm",
+          "mov"
+        ],
+        "level": "unverified",
+        "source": "https://developers.tiktok.com/doc/content-posting-api-media-requirements",
+        "note": "Giới hạn của API đăng bài, chưa xác nhận khi đăng trong app"
+      }
+    }
+  },
+  "instagram_reels": {
+    "label": "Instagram Reels",
+    "checked": "2026-12-23",
+    "aspect_ratios_accepted": {
+      "value": null,
+      "level": "unverified",
+      "source": null
+    },
+    "aspect_ratio_preferred": {
+      "value": "9:16",
+      "level": "recommended",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels"
+    },
+    "min_width_px": {
+      "value": {
+        "under_30s": 250,
+        "from_30s": 500
+      },
+      "level": "required",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels"
+    },
+    "formats": {
+      "value": [
+        "mp4",
+        "mov"
+      ],
+      "level": "recommended",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels"
+    },
+    "safe_zone": {
+      "value": {
+        "top_pct": 14,
+        "bottom_pct": 35,
+        "side_pct": 6
+      },
+      "level": "recommended",
+      "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels"
+    },
+    "ai_label": {
+      "value": null,
+      "level": "unverified",
+      "source": null
+    },
+    "music": {
+      "value": "Không dùng nhạc cho mục đích thương mại nếu chưa có quyền",
+      "level": "required",
+      "source": "https://www.facebook.com/legal/music_guidelines"
+    },
+    "organic": {
+      "aspect_ratio_preferred": {
+        "value": "9:16",
+        "level": "recommended",
+        "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+      },
+      "min_duration_s": {
+        "value": 3,
+        "level": "unverified",
+        "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "note": "Giới hạn của API đăng bài, chưa xác nhận khi đăng trong app"
+      },
+      "max_size_mb": {
+        "value": 300,
+        "level": "unverified",
+        "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "note": "Giới hạn của API đăng bài, chưa xác nhận khi đăng trong app"
+      }
+    }
+  },
+  "youtube_shorts": {
+    "label": "YouTube Shorts",
+    "checked": "2026-12-23",
+    "aspect_ratios_accepted": {
+      "value": null,
+      "level": "unverified",
+      "source": null
+    },
+    "aspect_ratio_preferred": {
+      "value": "9:16",
+      "level": "recommended",
+      "source": "https://support.google.com/google-ads/answer/13704860"
+    },
+    "min_resolution": {
+      "value": {
+        "9:16": [
+          720,
+          1280
+        ]
+      },
+      "level": "recommended",
+      "source": "https://support.google.com/google-ads/answer/13547298"
+    },
+    "max_duration_s": {
+      "value": 60,
+      "level": "recommended",
+      "source": "https://support.google.com/google-ads/answer/2375464"
+    },
+    "safe_zone": {
+      "value": null,
+      "level": "recommended",
+      "source": "https://support.google.com/google-ads/answer/13547298",
+      "note": "Google cung cấp file PNG mẫu, chưa lấy số đo"
+    },
+    "ai_label": {
+      "value": "Tùy khu vực; trang Google có nêu Việt Nam",
+      "level": "required",
+      "source": "https://support.google.com/google-ads/answer/13547298"
+    },
+    "organic": {
+      "aspect_ratios_accepted": {
+        "value": "vuông hoặc dọc",
+        "level": "required",
+        "source": "https://support.google.com/youtube/answer/15424877"
+      },
+      "max_duration_s": {
+        "value": 180,
+        "level": "required",
+        "source": "https://support.google.com/youtube/answer/15424877"
+      },
+      "ai_label": {
+        "value": "Khai báo nội dung AI trông như thật",
+        "level": "required",
+        "source": "https://support.google.com/youtube/answer/14328491"
+      }
+    }
+  },
+  "_limits": "Thời lượng chấm theo brief. Hồ sơ chỉ giữ giới hạn mà video marketing có thể thật sự vượt; mức trần kỹ thuật quá lớn thì bỏ."
+}
